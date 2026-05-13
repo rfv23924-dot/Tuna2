@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaman Sayacı</title>
+    <style>
+        body {
+            background-color: #000; /* Tam siyah */
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace; /* Dijital hava katar */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+        }
+
+        .title {
+            font-size: 14px;
+            color: #444;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        /* Dikey yerleşim: Her birim bir satır */
+        .unit {
+            margin-bottom: 20px;
+        }
+
+        .number {
+            font-size: 50px; /* Büyük ve okunaklı */
+            font-weight: bold;
+            display: block;
+            line-height: 1;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #222;
+            width: 50px;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">GEÇEN SÜRE</div>
+    
+    <div class="unit">
+        <span class="number" id="days">0</span>
+        <span class="label">GÜN</span>
+    </div>
+
+    <div class="unit">
+        <span class="number" id="hours">00</span>
+        <span class="label">SAAT</span>
+    </div>
+
+    <div class="unit">
+        <span class="number" id="minutes">00</span>
+        <span class="label">DAKİKA</span>
+    </div>
+
+    <div class="unit">
+        <span class="number" id="seconds">00</span>
+        <span class="label">SANİYE</span>
+    </div>
+</div>
+
+<script>
+    const startDate = new Date("2026-05-13T18:02:00").getTime();
+
+    function update() {
+        const now = new Date().getTime();
+        const diff = now - startDate;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d;
+        document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+        document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+        document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+    }
+
+    setInterval(update, 1000);
+    update();
+</script>
+
+</body>
+</html>
